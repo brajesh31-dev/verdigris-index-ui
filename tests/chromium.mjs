@@ -52,6 +52,36 @@ try{
  await drawer.locator('summary').focus();await p.keyboard.press('Enter');
  assert.equal(await drawer.locator('details').evaluate(e=>e.open),true);
  if(proof)await drawer.screenshot({path:join(proof,'drawer-desktop.png')});
+
+ await p.goto(base+'/provenance-tags/');
+ const tags=p.locator('verdigris-tags'),entry=tags.getByRole('textbox',{name:'Provenance label'});
+ assert.deepEqual(await p.evaluate(()=>['verdigris-index','verdigris-label','verdigris-tags'].filter(k=>customElements.get(k))),['verdigris-tags']);
+ await tags.evaluate(e=>{window.changes=[];e.addEventListener('verdigris-tags-change',v=>window.changes.push(v.detail))});
+ await entry.fill(' River survey ');await entry.press('Enter');
+ assert.deepEqual(await tags.evaluate(e=>e.value),['Field notebook','Cabinet A','River survey']);
+ assert.equal(await tags.locator('.engraved-label').textContent(),'River survey');
+ assert.equal(await tags.locator('.stamp').evaluate(e=>getComputedStyle(e).animationName),'impress');
+ if(proof)await tags.screenshot({path:join(proof,'provenance-desktop-press.png')});
+ await entry.fill('RIVER SURVEY');await entry.press('Enter');
+ assert.equal(await tags.getByRole('status').textContent(),'That label already exists.');
+ await tags.getByRole('button',{name:'Edit River survey'}).click();
+ await entry.fill('Unused draft');await entry.press('Escape');
+ assert.equal(await tags.getByRole('button',{name:'Edit River survey'}).evaluate(e=>e.getRootNode().activeElement===e),true);
+ assert.equal(await tags.getByRole('status').textContent(),'Edit cancelled.');
+ await tags.getByRole('button',{name:'Edit River survey'}).click();
+ await entry.fill('River register');await entry.press('Enter');
+ assert.deepEqual(await tags.evaluate(e=>e.value),['Field notebook','Cabinet A','River register']);
+ await tags.getByRole('button',{name:'Remove River register'}).click();
+ assert.equal(await tags.getByRole('button',{name:'Remove Cabinet A'}).evaluate(e=>e.getRootNode().activeElement===e),true);
+ assert.deepEqual(await p.evaluate(()=>window.changes),[
+  {operation:'add',tags:['Field notebook','Cabinet A','River survey']},
+  {operation:'edit',tags:['Field notebook','Cabinet A','River register']},
+  {operation:'remove',tags:['Field notebook','Cabinet A']}
+ ]);
+ await tags.evaluate(e=>{e.value=[' <B> ', '<b>', 'Ž', ' Z '];e.value.push('external');});
+ assert.deepEqual(await tags.evaluate(e=>e.value),['<B>','Ž','Z']);
+ assert.equal(await tags.locator('li').first().locator('span').textContent(),'<B>');
+ assert.equal(await p.evaluate(()=>window.changes.length),3);
  const m=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
  m.on('pageerror',e=>errors.push(String(e)));
  await m.goto(base+'/orbit-index/');
@@ -68,7 +98,16 @@ try{
  assert.equal(await reduced.evaluate(e=>e.shadowRoot.querySelector('.cards').lastElementChild.dataset.card),'1');
  assert.equal(await reduced.locator('input').nth(1).isChecked(),true);
  if(proof)await reduced.screenshot({path:join(proof,'orbit-mobile-reduced.png')});
- for(const path of ['/','/orbit-index/','/specimen-label/'])assert.equal((await fetch(base+path)).status,200);
+
+ await m.goto(base+'/provenance-tags/');
+ const mobile=m.locator('verdigris-tags');
+ await mobile.getByRole('textbox',{name:'Provenance label'}).fill('Snow ledger');
+ await mobile.getByRole('button',{name:'Add label'}).tap();
+ assert.equal(await mobile.evaluate(e=>e.value.at(-1)),'Snow ledger');
+ assert.equal(await mobile.locator('.stamp').evaluate(e=>getComputedStyle(e).animationName),'none');
+ assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ if(proof)await mobile.screenshot({path:join(proof,'provenance-mobile-reduced.png')});
+ for(const path of ['/','/orbit-index/','/specimen-label/','/provenance-tags/'])assert.equal((await fetch(base+path)).status,200);
  assert.deepEqual(errors,[]);
- console.log('Chromium passed: three routes, drag preview/commit, Escape and touch cancellation, native radio keys, disclosure, 390 px reduced motion.');
+ console.log('Chromium passed: four routes, drag preview/commit, Escape and touch cancellation, native radio keys/disclosure, tag add/edit/cancel/remove/dedupe and events, reduced mobile touch.');
 }finally{await browser.close();server.close();}
