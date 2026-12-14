@@ -1,0 +1,10 @@
+{
+  "name": "@brajesh31-dev/verdigris-index-ui-provenance-tags",
+  "version": "1.0.0",
+  "description": "Native editable provenance labels with original engraved-paper and patinated bronze artwork.",
+  "type": "module",
+  "exports": "./provenance-tags.js",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "files": ["provenance-tags.js"]
+}
