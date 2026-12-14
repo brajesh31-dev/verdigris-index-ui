@@ -1,0 +1,12 @@
+{
+  "name": "@brajesh31-dev/verdigris-index-ui-orbit-index",
+  "version": "1.0.0",
+  "description": "Standalone verdigris-index browser module.",
+  "type": "module",
+  "exports": "./orbit-index.js",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "files": [
+    "orbit-index.js"
+  ]
+}
