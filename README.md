@@ -2,12 +2,13 @@
 
 # Verdigris Index UI
 
-Two browser-native controls from an imagined botanical cabinet. Drag the orbital index or use native radio keys to choose fern, ginkgo, or juniper. Open the separate annotation drawer to read provenance or a short observation without changing the selected specimen.
+Three browser-native controls from an imagined botanical cabinet. Drag the orbital index or use native radio keys to choose fern, ginkgo, or juniper. Open the separate annotation drawer to read provenance or a short observation without changing the selected specimen. The provenance tag editor adds, revises, and removes bounded labels on an engraved brass press.
 
 | Control | Standalone demo | Package identity |
 | --- | --- | --- |
 | Specimen orbit | [orbit-index](orbit-index/index.html) | `@brajesh31-dev/verdigris-index-ui-orbit-index` |
 | Annotation drawer | [specimen-label](specimen-label/index.html) | `@brajesh31-dev/verdigris-index-ui-specimen-label` |
+| Provenance tags | [provenance-tags](provenance-tags/index.html) | `@brajesh31-dev/verdigris-index-ui-provenance-tags` |
 
 ## Run from source
 
