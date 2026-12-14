@@ -1,0 +1,12 @@
+{
+  "name": "@brajesh31-dev/verdigris-index-ui-specimen-label",
+  "version": "1.0.0",
+  "description": "Standalone verdigris-label browser module.",
+  "type": "module",
+  "exports": "./specimen-label.js",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "files": [
+    "specimen-label.js"
+  ]
+}
