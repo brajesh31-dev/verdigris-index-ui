@@ -1,0 +1,11 @@
+{
+  "name": "@brajesh31-dev/verdigris-index-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "description": "Original botanical specimen selector and annotation disclosure.",
+  "exports": {".":"./verdigris-index-ui.js","./orbit":"./orbit-index/orbit-index.js","./label":"./specimen-label/specimen-label.js"},
+  "files": ["verdigris-index-ui.js","orbit-index/orbit-index.js","specimen-label/specimen-label.js"],
+  "scripts":{"test":"node --test tests/package.test.mjs","test:browser":"node tests/chromium.mjs"}
+}
