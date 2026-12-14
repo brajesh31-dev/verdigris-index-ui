@@ -1,0 +1,22 @@
+name: Catalog interaction bug
+description: Report a selector, annotation, tag, or packaging problem.
+title: "[Bug]: "
+body:
+  - type: dropdown
+    id: control
+    attributes:
+      label: Component or surface
+      options:
+        - Specimen orbit
+        - Annotation drawer
+        - Provenance tags
+        - Gallery or package
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, context, and expected result
+      description: Include the browser, route, input method, and reduced-motion setting. Avoid personal labels or real sensitive locations.
+    validations:
+      required: true
