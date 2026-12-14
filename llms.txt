@@ -4,5 +4,6 @@ Original botanical specimen controls by Brajesh Kumar.
 
 - [Orbital index](orbit-index/): choose fern, ginkgo, or juniper.
 - [Annotation drawer](specimen-label/): reveal a collection note.
+- [Provenance tags](provenance-tags/): add, rename or remove annotated labels.
 - [API](docs/API.md): value and event types, cancellation, reduced motion.
 - [Verification](docs/VERIFICATION.md): keyboard, touch, and packages.
