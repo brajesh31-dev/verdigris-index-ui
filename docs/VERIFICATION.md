@@ -1,9 +1,10 @@
 # Verification
 
 ```sh
+npm ci
 npm test
-npm install --no-save --no-package-lock playwright
-npx playwright install chromium
+npm run build
+npx playwright install chromium # only if Chromium is not installed already
 npm run test:browser
 ```
 
