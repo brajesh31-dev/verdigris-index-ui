@@ -44,6 +44,7 @@ try{
  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-105,y,{steps:9});await p.mouse.up();
  assert.equal(await orbit.evaluate(e=>e.value),'sprig');
  assert.deepEqual(await p.evaluate(()=>window.changes),['ginkgo','sprig']);
+ await p.waitForFunction(()=>document.querySelector('verdigris-index').shadowRoot.querySelector('[data-card="2"]').getAttribute('transform').startsWith('translate(360 191)'));
  if(proof)await orbit.screenshot({path:join(proof,'orbit-desktop-settled.png'),animations:'disabled'});
  await p.goto(base+'/specimen-label/');
  const drawer=p.locator('verdigris-label');
